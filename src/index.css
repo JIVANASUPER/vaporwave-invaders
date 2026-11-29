@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0c021e;
+    color: #f8e8ff;
+    font-family: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom Vaporwave CRT and Neon utilities */
+.font-arcade {
+  font-family: 'Press Start 2P', monospace, sans-serif;
+}
+
+.font-retro {
+  font-family: 'VT323', monospace, sans-serif;
+}
+
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Scanlines overlay */
+.scanlines-overlay {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.45) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.04),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.04)
+  );
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* CRT Screen Curve & Vignette */
+.crt-screen-effect {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 42, 133, 0.25);
+}
+
+.crt-screen-effect::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: radial-gradient(circle at center, transparent 65%, rgba(12, 2, 30, 0.75) 100%);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Neon text & border glows */
+.text-glow-pink {
+  text-shadow: 0 0 5px #ff2a85, 0 0 15px #ff2a85, 0 0 30px #f72585;
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 5px #00f5d4, 0 0 15px #00f5d4, 0 0 25px #00bbf9;
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 5px #9d4edd, 0 0 15px #7b2cbf, 0 0 25px #5a189a;
+}
+
+.text-glow-sun {
+  text-shadow: 0 0 5px #ff6d00, 0 0 15px #ff9e00, 0 0 30px #ff0054;
+}
+
+.border-glow-pink {
+  box-shadow: 0 0 10px rgba(255, 42, 133, 0.6), inset 0 0 8px rgba(255, 42, 133, 0.4);
+}
+
+.border-glow-cyan {
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.6), inset 0 0 8px rgba(0, 245, 212, 0.3);
+}
+
+.border-glow-purple {
+  box-shadow: 0 0 12px rgba(157, 78, 221, 0.6), inset 0 0 10px rgba(157, 78, 221, 0.3);
+}
+
+/* 3D Vaporwave Perspective Grid */
+.vapor-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 42, 133, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 245, 212, 0.35) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: perspective(350px) rotateX(65deg);
+  transform-origin: center bottom;
+  animation: grid-scroll 1.6s linear infinite;
+}
+
+@keyframes grid-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 50px;
+  }
+}
+
+/* CRT Screen Flicker */
+@keyframes crt-flicker {
+  0% { opacity: 0.99; }
+  50% { opacity: 0.97; }
+  100% { opacity: 1; }
+}
+
+.animate-flicker {
+  animation: crt-flicker 0.12s infinite;
+}
+
+/* Custom Scrollbar for playlist / panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #170536;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff2a85;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f5d4;
+}
